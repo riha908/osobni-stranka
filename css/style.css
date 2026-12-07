@@ -1,0 +1,303 @@
+:root {
+  color-scheme: light;
+  --page: #f5f7fb;
+  --surface: #ffffff;
+  --surface-alt: #e9eef8;
+  --text: #172033;
+  --muted: #46536a;
+  --link: #0645ad;
+  --link-hover: #082f75;
+  --border: #68758a;
+  --focus: #a33b00;
+  --shadow: 0 0.5rem 1.5rem #1423411a;
+  --radius: 1rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+img {
+  
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover { color: var(--link-hover); }
+
+a:focus-visible, .skip-link:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.2rem;
+  border-radius: 0.2rem;
+}
+
+.container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding: 3rem 0 2rem;
+  color: #fff;
+  background: #17345c;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.1;
+}
+
+.intro {
+  max-width: 42rem;
+  font-size: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #52627a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-header .eyebrow { color: #dce8f8; }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.2rem;
+  color: #fff;
+  font-weight: 650;
+}
+
+.section { padding-block: 3rem; }
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.2;
+}
+
+h3 { margin: 0 0 0.6rem; font-size: 1.3rem; }
+
+.about-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+blockquote {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--surface-alt);
+  border-left: 0.3rem solid #315d91;
+  border-radius: 0.4rem;
+}
+blockquote p { margin: 0 0 0.35rem; font-weight: 650; }
+blockquote cite { color: var(--muted); }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.card:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.8rem 1.8rem rgb(20 35 65 / 16%);
+}
+.card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.card-content { padding: 1.25rem; }
+.card-content p { margin-bottom: 0; }
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { padding: 1rem; color: var(--muted); font-weight: 650; text-align: left; }
+th, td { padding: 0.85rem 1rem; border-top: 1px solid var(--border); }
+thead th { background: var(--surface-alt); }
+tbody th { font-weight: 650; }
+
+.contact {
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+address { font-style: normal; }
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  background: #17345c;
+  color: #fff;
+}
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: #fff; }
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-160%);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid currentColor;
+  border-radius: 0.4rem;
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Šířka okna: mobile first, tři postupné zlomy. */
+@media (min-width: 40em) {
+  .about-grid { grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 1fr); }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-header { padding-block: 4rem 2.5rem; }
+}
+@media (min-width: 60em) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section { padding-block: 4rem; }
+}
+@media (min-width: 80em) {
+  .container { width: min(100% - 4rem, 76rem); }
+  .about-grid { gap: 4rem; }
+}
+
+/* Tmavé barevné schéma. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101722;
+    --surface: #1b2635;
+    --surface-alt: #26364a;
+    --text: #f2f5fa;
+    --muted: #c1ccda;
+    --link: #9fc5ff;
+    --link-hover: #d2e4ff;
+    --border: #8797ad;
+    --focus: #ffd166;
+    --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
+  }
+  .site-header, .site-footer { background: #080f19; }
+  blockquote { border-left-color: #9fc5ff; }
+}
+
+/* Zvýšený kontrast: plné pozadí, výrazné okraje a podtržené odkazy. */
+@media (prefers-contrast: more) {
+  :root {
+    --page: #fff;
+    --surface: #fff;
+    --surface-alt: #eee;
+    --text: #000;
+    --muted: #222;
+    --link: #00008b;
+    --link-hover: #000;
+    --border: #000;
+    --focus: #b00000;
+    --shadow: none;
+  }
+  a { text-decoration: underline; text-decoration-thickness: 0.15em; }
+  .site-header, .site-footer { background: #000; color: #fff; }
+  .site-header .eyebrow { color: #fff; }
+  .card, .portrait, .contact, blockquote, .table-wrap { border: 2px solid #000; }
+}
+
+/* Při omezení pohybu vypneme animace, přechody i plynulé rolování. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Při omezení průhlednosti nepoužíváme průhledné plochy ani rozostření. */
+@media (prefers-reduced-transparency: reduce) {
+  .card, .portrait, .contact, blockquote {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Vynucené barvy systému: okraje a fokus zůstávají viditelné. */
+@media (forced-colors: active) {
+  :root { color-scheme: light dark; }
+  .card, .portrait, .contact, .table-wrap, blockquote {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  a { color: LinkText; }
+  a:focus-visible, .skip-link:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+  .site-header, .site-footer { forced-color-adjust: auto; }
+}
+
+/* Kombinace tmavého režimu a zvýšeného kontrastu. */
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --page: #000;
+    --surface: #000;
+    --surface-alt: #161616;
+    --text: #fff;
+    --muted: #fff;
+    --link: #ffeb3b;
+    --link-hover: #fff;
+    --border: #fff;
+    --focus: #00ffff;
+  }
+  .site-header, .site-footer { background: #000; border-bottom: 2px solid #fff; }
+}
